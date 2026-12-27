@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-graphite: #0e1216;
+  --color-steel: #1a2027;
+  --color-paper: #f4f6f8;
+  --color-ink: #12171c;
+  --color-slate: #5b6570;
+  --color-blue: #1f3dff;
+  --color-sky: #8fa0ff;
+  --color-line: #d9dee3;
+  --color-mist: #aab3bd;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-graphite);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-graphite);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+}
+
+/* Wide cut of the same family, to echo the wordmark. */
+.wide {
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Homepage: text colours follow the light of the scene behind them. */
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #0e1216; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #f4f6f8; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #c3cbd6; }
+@property --rule { syntax: "<color>"; inherits: true; initial-value: #ffffff3d; }
+
+.world {
+  --sky: #0e1216;
+  --fg: #f4f6f8;
+  --soft: #c3cbd6;
+  --rule: #ffffff3d;
+  background: var(--sky);
+  color: var(--fg);
+  transition: --sky 0.5s, --fg 0.5s, --soft 0.5s, --rule 0.5s;
+}
+.world[data-theme="blue"] {
+  --sky: #1f3dff;
+  --fg: #ffffff;
+  --soft: #e9edff;
+  --rule: #ffffff66;
+}
+.world[data-theme="paper"] {
+  --sky: #f4f6f8;
+  --fg: #12171c;
+  --soft: #3d4751;
+  --rule: #12171c38;
+}
