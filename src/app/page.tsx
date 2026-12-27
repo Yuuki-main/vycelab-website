@@ -117,12 +117,12 @@ export default function Home() {
           <section data-theme-to="paper" data-paint="#a9b6ff" data-quiet id="work" className="pt-24 pb-[38svh] lg:pt-32">
             <div className={shell}>
               <h2 className="wide text-[clamp(2.4rem,5vw,4.4rem)] leading-none font-semibold">Selected work</h2>
-              <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-6">
-                {projects.map((p, i) => (
-                  <li key={p.name} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+              <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {projects.map((p) => (
+                  <li key={p.name}>
                     <a href={p.url} target="_blank" rel="noopener" className="group block">
                       <div className="overflow-hidden rounded-lg border border-ink/10 bg-white">
-                        <Image src={p.image} alt={`${p.name} website`} sizes={`(min-width: 768px) ${i < 2 ? 46 : 31}vw, 100vw`} placeholder="blur" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+                        <Image src={p.image} alt={`${p.name} website`} sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw" placeholder="blur" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
                       </div>
                       <p className="mt-4 font-semibold group-hover:underline">{p.name}</p>
                       <p className="text-(--soft)">{p.kind}</p>

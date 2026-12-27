@@ -66,9 +66,9 @@ export const groups: Group[] = [
   },
 ];
 
-/* Photos: put the file in public/team and add its path, e.g. photo: "/team/aman-pandey.jpg". */
+/* Photos: put the file in public/team and add its path, e.g. photo: "/team/rajat-malviya.jpg". */
 export const team: { name: string; photo?: string }[] = [
-  { name: "Aman Pandey" },
+  { name: "Rajat Malviya" },
   { name: "Nidhi Malviya" },
   { name: "Bhuvnesh Gupta" },
   { name: "Deepak Rai" },
