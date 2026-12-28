@@ -6,9 +6,9 @@ import { disposeTree } from "./studio";
 
 /** Colours of the scene for each section theme. "accent" is the right arm of the V. */
 const THEMES = {
-  graphite: { top: "#0e1216", low: "#141d52", base: "#080b12", tip: "#2b41d6", spark: "#c6d0ff", accent: "#1f3dff" },
-  blue: { top: "#1f3dff", low: "#4059ff", base: "#152bcf", tip: "#6f85ff", spark: "#ffffff", accent: "#10151b" },
-  paper: { top: "#f4f6f8", low: "#dde4ff", base: "#c9d2f2", tip: "#8b9dff", spark: "#1f3dff", accent: "#1f3dff" },
+  graphite: { top: "#0e1216", low: "#0c3052", base: "#080c12", tip: "#1f80d2", spark: "#c4e3ff", accent: "#2798f5" },
+  blue: { top: "#2798f5", low: "#4fabf7", base: "#1f8ae4", tip: "#8ccbfc", spark: "#ffffff", accent: "#10151b" },
+  paper: { top: "#f4f6f8", low: "#d9edfe", base: "#c3def5", tip: "#7fc1f9", spark: "#2798f5", accent: "#2798f5" },
 };
 export type Theme = keyof typeof THEMES;
 type Paint = Record<keyof (typeof THEMES)["graphite"], THREE.Color>;
@@ -55,7 +55,7 @@ function createV(env: THREE.Texture) {
   const left: Corner[] = [[-60, 44, 9], [-18, -44, 9], [-1.6, -44, 3], [-1.6, -10, 3], [-27, 44, 9]];
   const right = left.map(([x, y, r]): Corner => [-x, y, r]).reverse();
   const material = (color: string) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, clearcoat: 0.35, clearcoatRoughness: 0.3, envMap: env, envMapIntensity: 0.9 });
-  const accent = material("#1f3dff");
+  const accent = material("#2798f5");
   const root = new THREE.Group();
   const arms = [left, right].map((corners, i) => {
     const arm = new THREE.Mesh(extrude(outline(corners), 26, 6, 6), i ? accent : material("#f2f4f8"));

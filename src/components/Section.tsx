@@ -4,9 +4,9 @@ export const shell = "relative z-20 mx-auto w-full max-w-[1320px] px-5 sm:px-8 l
 
 /* Section colour, the paint colour that shows on top of it, and matching text tones. */
 export const looks = {
-  graphite: { bg: "bg-graphite", paint: "#1f3dff", text: "text-paper", soft: "text-mist", rule: "border-white/20", number: "text-paper" },
-  blue: { bg: "bg-blue", paint: "#0e1216", text: "text-white", soft: "text-[#e3e8ff]", rule: "border-white/35", number: "text-white" },
-  paper: { bg: "bg-paper", paint: "#a9b6ff", text: "text-ink", soft: "text-[#46505a]", rule: "border-ink/20", number: "text-blue" },
+  graphite: { bg: "bg-graphite", paint: "#2798f5", text: "text-paper", soft: "text-mist", rule: "border-white/20", number: "text-paper" },
+  blue: { bg: "bg-blue", paint: "#0e1216", text: "text-ink [--focus:var(--color-ink)]", soft: "text-[#16222e]", rule: "border-ink/35", number: "text-ink" },
+  paper: { bg: "bg-paper", paint: "#a6d4fc", text: "text-ink", soft: "text-[#46505a]", rule: "border-ink/20", number: "text-deep" },
 } as const;
 
 export type Look = keyof typeof looks;

@@ -10,7 +10,7 @@ export function Cta({ look = "blue", title, text }: { look?: Look; title: string
         <p className={`mt-6 max-w-[42ch] text-lg ${looks[look].soft}`}>{text}</p>
         <Link
           href="/contact"
-          className={`mt-9 inline-block rounded-full px-6 py-3.5 text-[15px] font-medium ${look === "paper" ? "bg-blue text-white hover:bg-[#1731d6]" : "bg-white text-ink hover:bg-[#dfe5ff]"}`}
+          className={`mt-9 inline-block rounded-full px-6 py-3.5 text-[15px] font-medium ${look === "paper" ? "bg-blue text-ink hover:bg-[#53aef8]" : "bg-white text-ink hover:bg-[#dceffe]"}`}
         >
           Start a project
         </Link>

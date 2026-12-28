@@ -6,8 +6,9 @@
   --color-paper: #f4f6f8;
   --color-ink: #12171c;
   --color-slate: #5b6570;
-  --color-blue: #1f3dff;
-  --color-sky: #8fa0ff;
+  --color-blue: #2798f5;
+  --color-sky: #8cc8fb;
+  --color-deep: #0f6bbf; /* the blue for text on white, dark enough to read */
   --color-line: #d9dee3;
   --color-mist: #aab3bd;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
@@ -32,7 +33,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sky);
+  outline: 2px solid var(--focus, var(--color-sky));
   outline-offset: 3px;
 }
 
@@ -58,14 +59,85 @@ body {
   transition: --sky 0.5s, --fg 0.5s, --soft 0.5s, --rule 0.5s;
 }
 .world[data-theme="blue"] {
-  --sky: #1f3dff;
-  --fg: #ffffff;
-  --soft: #e9edff;
-  --rule: #ffffff66;
+  --sky: #2798f5;
+  --fg: #12171c;
+  --soft: #16222e;
+  --rule: #12171c59;
+}
+.world[data-theme="blue"] main {
+  --focus: var(--color-ink);
 }
 .world[data-theme="paper"] {
   --sky: #f4f6f8;
   --fg: #12171c;
   --soft: #3d4751;
   --rule: #12171c38;
+}
+
+/*
+ * Homepage projects: flat panels with a small gap between them, seen from inside the curve.
+ * --w: panel width. --o: how many panels from the middle, set by WorkGallery.
+ * --r: radius. 24deg per panel; 0.5 / tan(12deg) = 2.352 would make the edges touch,
+ * 0.52 / tan(12deg) = 2.446 leaves a gap of 4% of the panel width.
+ */
+.wall {
+  --w: min(80vw, 92svh);
+  --r: calc(var(--w) * 2.446);
+  position: relative;
+  height: calc(var(--w) * 0.76);
+  perspective: calc(var(--w) * 2.5);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.wall[data-dragging] {
+  cursor: grabbing;
+}
+.wall ul,
+.wall li {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.wall [data-panel] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 16 / 10;
+  margin: calc(var(--w) * -0.3125) 0 0 calc(var(--w) * -0.5);
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.022);
+  background: #fff;
+  cursor: inherit;
+  pointer-events: auto;
+  -webkit-touch-callout: none;
+  transform: translateZ(var(--r)) rotateY(calc(var(--o) * -24deg)) translateZ(calc(var(--r) * -1));
+  will-change: transform;
+}
+.wall [data-panel]:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -6px;
+}
+.wall-hint {
+  position: absolute;
+  bottom: calc(var(--w) * 0.0675);
+  left: 50%;
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin: 0 0 -2.125rem -2.125rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-graphite);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .wall {
+    --w: min(46vw, 82svh);
+  }
 }

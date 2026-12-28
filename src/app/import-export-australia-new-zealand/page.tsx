@@ -50,13 +50,13 @@ export default function ImportExport() {
         <Section look="paper" className="pt-40 pb-20 lg:pt-52 lg:pb-28">
           <div className={shell}>
             <h1 className="wide max-w-[17ch] text-[clamp(2.4rem,6.3vw,6rem)] leading-[0.98] font-semibold">
-              Websites and systems for <span className="text-blue">importers and exporters.</span>
+              Websites and systems for <span className="text-deep">importers and exporters.</span>
             </h1>
             <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <p className="max-w-[46ch] text-lg leading-relaxed text-[#46505a]">
                 For trading businesses in Australia and New Zealand that still run on spreadsheets, inboxes and copy and paste.
               </p>
-              <Link href="/contact" className="w-fit shrink-0 rounded-full bg-blue px-6 py-3.5 text-[15px] font-medium text-white hover:bg-[#1731d6]">Start a project</Link>
+              <Link href="/contact" className="w-fit shrink-0 rounded-full bg-blue px-6 py-3.5 text-[15px] font-medium text-ink hover:bg-[#53aef8]">Start a project</Link>
             </div>
           </div>
         </Section>

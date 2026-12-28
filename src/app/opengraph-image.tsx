@@ -9,7 +9,7 @@ export default function Image() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#0e1216", color: "#f4f6f8", position: "relative" }}>
         <svg width="560" height="560" viewBox="207 240 260 146" style={{ position: "absolute", right: -40, top: 90 }}>
-          <path d="M207 246h32l84 109 84-109h32L333 382h-21z" fill="#1f3dff" />
+          <path d="M207 246h32l84 109 84-109h32L333 382h-21z" fill="#2798f5" />
         </svg>
         <svg width="250" height="70" viewBox="207 240 860 238" fill="#f4f6f8">
           <path d="M207 246h32l84 109 84-109h32L333 382h-21z" />
@@ -22,7 +22,7 @@ export default function Image() {
         </svg>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 72, lineHeight: 1.05, letterSpacing: -2, width: 760 }}>
           <span>Websites people remember.</span>
-          <span style={{ color: "#8fa0ff" }}>Systems that run the business.</span>
+          <span style={{ color: "#8cc8fb" }}>Systems that run the business.</span>
         </div>
       </div>
     ),

@@ -12,4 +12,4 @@ npm run dev
 - Sample ads: `src/lib/ads.ts`, videos in `public/ads`
 - Team photos: `public/team`
 
-Set `NEXT_PUBLIC_SITE_URL` to the live address when hosting, for example `https://example.com`.
+The live address is `site.url` in `src/lib/site.ts`. Google, the sitemap and link previews use it.

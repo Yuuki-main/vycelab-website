@@ -31,7 +31,7 @@ function Mock({ finished }: { finished: boolean }) {
           </div>
           <span
             className={`mt-[7%] w-fit px-[1.5em] py-[0.8em] text-[clamp(10px,1.1vw,15px)] font-medium ${
-              finished ? "rounded-full bg-blue text-white" : box
+              finished ? "rounded-full bg-blue text-ink" : box
             }`}
           >
             {finished ? "Get a quote" : "button?"}
@@ -40,13 +40,13 @@ function Mock({ finished }: { finished: boolean }) {
         <div className={`relative overflow-hidden ${finished ? "rounded-[clamp(8px,1.4vw,20px)] bg-blue" : box}`}>
           {finished ? (
             <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-              <circle cx="300" cy="92" r="46" fill="#8fa0ff" />
+              <circle cx="300" cy="92" r="46" fill="#8cc8fb" />
               <path d="M0 236h400v84H0z" fill="#0e1216" />
               <path d="M44 196h300l-34 62H86z" fill="#f4f6f8" />
-              <path d="M96 150h44v44H96zM146 150h44v44h-44zM196 150h44v44h-44zM146 102h44v44h-44z" fill="#8fa0ff" />
+              <path d="M96 150h44v44H96zM146 150h44v44h-44zM196 150h44v44h-44zM146 102h44v44h-44z" fill="#8cc8fb" />
               <path d="M96 102h44v44H96zM196 102h44v44h-44z" fill="#0e1216" />
               <path d="M266 134h40v60h-40z" fill="#f4f6f8" />
-              <path d="M274 144h24v10h-24z" fill="#1f3dff" />
+              <path d="M274 144h24v10h-24z" fill="#2798f5" />
             </svg>
           ) : (
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" stroke="#c3cad2" strokeWidth="1" vectorEffect="non-scaling-stroke">

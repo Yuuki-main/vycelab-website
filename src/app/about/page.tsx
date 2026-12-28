@@ -26,12 +26,12 @@ export default function About() {
   return (
     <>
       <JsonLd data={breadcrumb("About", path)} />
-      <Header />
+      <Header text="blue" />
       <main className="overflow-x-clip">
         <Section look="blue" className="pt-40 pb-24 lg:pt-52 lg:pb-36">
           <div className={shell}>
             <h1 className="wide max-w-[14ch] text-[clamp(2.7rem,7.6vw,7.2rem)] leading-[0.96] font-semibold">Small team. The whole job.</h1>
-            <p className="mt-8 max-w-[48ch] text-xl leading-relaxed text-[#e3e8ff]">
+            <p className="mt-8 max-w-[48ch] text-xl leading-relaxed text-[#16222e]">
               Most businesses hire one company for the website, another for ads and a third for software. We do all three, so the parts fit together.
             </p>
           </div>
@@ -43,13 +43,13 @@ export default function About() {
             <ul className="mt-12 flex flex-wrap justify-center gap-4 sm:gap-6 lg:mt-16">
               {team.map((m) => (
                 <li key={m.name} className="w-[calc(50%-0.5rem)] overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-28px_rgba(14,18,22,.5)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.125rem)]">
-                  <div className="relative aspect-[4/5] bg-[#dde4ff]">
+                  <div className="relative aspect-[4/5] bg-[#d9edfe]">
                     {m.photo ? (
                       <Image src={m.photo} alt={m.name} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw" className="object-cover" />
                     ) : (
                       <svg viewBox="0 0 80 100" className="absolute inset-0 h-full w-full" role="img" aria-label="Photo coming soon">
-                        <circle cx="40" cy="42" r="15" fill="#a9b6ff" />
-                        <path d="M10 100c0-20 13-33 30-33s30 13 30 33z" fill="#a9b6ff" />
+                        <circle cx="40" cy="42" r="15" fill="#a6d4fc" />
+                        <path d="M10 100c0-20 13-33 30-33s30 13 30 33z" fill="#a6d4fc" />
                       </svg>
                     )}
                   </div>

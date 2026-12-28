@@ -18,8 +18,8 @@ function kit(envMap: THREE.Texture) {
     steel: std("#2a323c", 0.35, 0.15),
     white: std("#f3f5f9", 0.42),
     grey: std("#b9c2cd", 0.5),
-    blue: std("#1f3dff", 0.28, 0.05),
-    sky: std("#93a4ff", 0.35),
+    blue: std("#2798f5", 0.28, 0.05),
+    sky: std("#8cc8fb", 0.35),
     chrome: std("#d5dae0", 0.16, 1),
   };
   const mesh = (to: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) => {
@@ -164,7 +164,7 @@ export function createChat(env: THREE.Texture): ServiceObject {
   mesh(bubble, extrude(outline([[-22, -20, 1], [-2, -20, 1], [-24, -37, 2.5]]), 9, 2), mat.blue);
   const dots = [-17, 0, 17].map((x) => mesh(bubble, new THREE.SphereGeometry(5, 40, 28), mat.white, x, 0, 7));
 
-  const pulse = new THREE.MeshBasicMaterial({ color: "#a9b6ff", toneMapped: false });
+  const pulse = new THREE.MeshBasicMaterial({ color: "#a6d4fc", toneMapped: false });
   const wires: { curve: THREE.CatmullRomCurve3; bead: THREE.Mesh; line: THREE.Mesh }[] = [];
   const app = (x: number, y: number, m: THREE.Material, lift: [number, number, number], turn: number) => {
     const tile = part(x, y, 10, lift, turn);

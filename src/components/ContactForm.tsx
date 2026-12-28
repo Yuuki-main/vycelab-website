@@ -49,7 +49,7 @@ export function ContactForm() {
         <legend className="font-medium">What do you need?</legend>
         <div className="mt-3 flex flex-wrap gap-2.5">
           {groups.flatMap((g) => g.services).map((s) => (
-            <label key={s.name} className="cursor-pointer rounded-full border border-[#7a8591] px-4 py-2 text-[15px] has-checked:border-blue has-checked:bg-blue has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue">
+            <label key={s.name} className="cursor-pointer rounded-full border border-[#7a8591] px-4 py-2 text-[15px] has-checked:border-blue has-checked:bg-blue has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue">
               <input type="checkbox" name="need" value={s.name} className="sr-only" />
               {s.name}
             </label>
@@ -60,7 +60,7 @@ export function ContactForm() {
         Tell us about it
         <textarea name="message" required rows={5} className={field} />
       </label>
-      <button type="submit" className="mt-7 rounded-full bg-blue px-7 py-3.5 font-medium text-white hover:bg-[#1731d6] focus-visible:outline-blue">Send message</button>
+      <button type="submit" className="mt-7 rounded-full bg-blue px-7 py-3.5 font-medium text-ink hover:bg-[#53aef8] focus-visible:outline-blue">Send message</button>
       <p role="status" className="mt-4 min-h-[1.5em] font-medium">{note}</p>
     </form>
   );

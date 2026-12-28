@@ -1,6 +1,6 @@
 export const site = {
   name: "Vyce Lab",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3040",
+  url: "https://www.vycelab.com",
   title: "Vyce Lab | Websites, CRMs, AI Automation & AI Ads",
   description:
     "Vyce Lab designs websites, Shopify stores and 3D experiences, and builds the CRMs, AI agents and automations that run behind them.",
@@ -80,10 +80,9 @@ export const team: { name: string; photo?: string }[] = [
 /** The paint trail that follows the cursor. Hidden for now: set to true to bring it back. */
 export const showPaint: boolean = false;
 
-/** The contact form writes to `email`. `emails` are all shown on the Contact page. WhatsApp: digits only, with country code. */
+/** `email` is shown on the site and the contact form writes to it. WhatsApp: digits only, with country code. */
 export const contact = {
   email: "support@vycelab.com",
-  emails: ["support@vycelab.com", "rajat@vycelab.com", "aman@vycelab.com"],
   whatsapp: "",
 };
 

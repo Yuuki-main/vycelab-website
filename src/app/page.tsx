@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Ads } from "@/components/Ads";
 import { Footer } from "@/components/Footer";
@@ -7,8 +6,8 @@ import { Paint } from "@/components/Paint";
 import { RoughToFinished } from "@/components/RoughToFinished";
 import { ScrollVars } from "@/components/ScrollVars";
 import { shell } from "@/components/Section";
+import { WorkGallery } from "@/components/WorkGallery";
 import { World } from "@/components/World";
-import { projects } from "@/lib/projects";
 import { pageMeta } from "@/lib/seo";
 import { address, contact, groups, showPaint, site } from "@/lib/site";
 
@@ -35,7 +34,7 @@ const rows = [
 ];
 
 const themes = ["blue", "paper", "graphite"] as const;
-const button = "rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-ink hover:bg-[#dfe5ff]";
+const button = "rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-ink hover:bg-[#dceffe]";
 
 /*
  * data-theme-to: light of the scene while this section is in view.
@@ -52,7 +51,7 @@ export default function Home() {
         <Header />
 
         <main id="top" className="relative z-20 overflow-x-clip">
-          <section data-theme-to="graphite" data-paint="#1f3dff" data-plant className="min-h-svh text-center">
+          <section data-theme-to="graphite" data-paint="#2798f5" data-plant className="min-h-svh text-center">
             <div data-copy className={`${shell} flex flex-col items-center pt-28 lg:pt-[max(7.5rem,15svh)]`}>
               <h1 className="wide text-[clamp(2.2rem,min(4.7vw,9svh),5.6rem)] leading-[1.03] font-semibold">
                 <span className="lg:block">Websites people remember.</span> <span className="lg:block">Systems that run the business.</span>
@@ -67,7 +66,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section data-theme-to="graphite" data-paint="#1f3dff" data-scroll="through" className="overflow-hidden pt-[8svh] pb-[42svh]">
+          <section data-theme-to="graphite" data-paint="#2798f5" data-scroll="through" className="overflow-hidden pt-[8svh] pb-[42svh]">
             <div className="grid gap-[2vw]">
               {rows.map((row, i) => (
                 <p
@@ -76,7 +75,7 @@ export default function Home() {
                   style={{ transform: i ? "translate3d(calc(-52% + var(--p, .5) * 46%), 0, 0)" : "translate3d(calc(4% - var(--p, .5) * 46%), 0, 0)" }}
                 >
                   {row.map((name, j) => (
-                    <span key={name} className={(i + j) % 2 ? "text-transparent [-webkit-text-stroke:2px_#8fa0ff]" : ""}>
+                    <span key={name} className={(i + j) % 2 ? "text-transparent [-webkit-text-stroke:2px_#8cc8fb]" : ""}>
                       {name}
                     </span>
                   ))}
@@ -85,13 +84,13 @@ export default function Home() {
             </div>
           </section>
 
-          <section data-theme-to="paper" data-paint="#a9b6ff" data-quiet data-scroll="pin" className="h-[260svh]">
+          <section data-theme-to="paper" data-paint="#a6d4fc" data-quiet data-scroll="pin" className="h-[260svh]">
             <RoughToFinished />
           </section>
 
           <div id="services">
             {groups.map((g, i) => (
-              <section key={g.id} data-theme-to={themes[i]} data-paint="#8fa0ff" data-quiet className="flex min-h-[130svh] items-center py-24">
+              <section key={g.id} data-theme-to={themes[i]} data-paint="#8cc8fb" data-quiet className="flex min-h-[130svh] items-center py-24">
                 <div className={`${shell} grid items-center gap-8 lg:grid-cols-2 lg:gap-12`}>
                   <div data-object={g.id} aria-hidden="true" className={`h-[270px] w-full lg:h-[540px] ${i % 2 ? "" : "lg:order-2"}`} />
                   <div className={`max-w-[30rem] ${i % 2 ? "lg:justify-self-end" : ""}`}>
@@ -114,27 +113,16 @@ export default function Home() {
             ))}
           </div>
 
-          <section data-theme-to="paper" data-paint="#a9b6ff" data-quiet id="work" className="pt-24 pb-[38svh] lg:pt-32">
-            <div className={shell}>
-              <h2 className="wide text-[clamp(2.4rem,5vw,4.4rem)] leading-none font-semibold">Selected work</h2>
-              <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {projects.map((p) => (
-                  <li key={p.name}>
-                    <a href={p.url} target="_blank" rel="noopener" className="group block">
-                      <div className="overflow-hidden rounded-lg border border-ink/10 bg-white">
-                        <Image src={p.image} alt={`${p.name} website`} sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw" placeholder="blur" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
-                      </div>
-                      <p className="mt-4 font-semibold group-hover:underline">{p.name}</p>
-                      <p className="text-(--soft)">{p.kind}</p>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/work" className="mt-10 inline-block py-2 font-medium underline decoration-current/40 underline-offset-[6px] hover:decoration-current">
-                More about our work
-              </Link>
-              <div id="ads" className="mt-24 lg:mt-32"><Ads /></div>
-            </div>
+          <section data-theme-to="blue" data-paint="#0e1216" data-quiet id="work" className="min-h-svh pt-24 pb-[24svh] text-center">
+            <h2 className="wide px-5 text-[clamp(2.4rem,5vw,4.4rem)] leading-none font-semibold">Selected work</h2>
+            <div className="mt-6 lg:mt-4"><WorkGallery /></div>
+            <Link href="/work" className="mt-2 inline-block py-2 font-medium underline decoration-current/40 underline-offset-[6px] hover:decoration-current">
+              More about our work
+            </Link>
+          </section>
+
+          <section data-theme-to="paper" data-paint="#a6d4fc" data-quiet id="ads" className="pt-24 pb-[38svh] lg:pt-32">
+            <div className={shell}><Ads /></div>
           </section>
 
           <section data-theme-to="blue" data-paint="#0e1216" data-plant id="contact" className="min-h-svh text-center">

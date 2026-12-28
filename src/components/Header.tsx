@@ -6,17 +6,17 @@ import { useId, useRef } from "react";
 import { pages } from "@/lib/site";
 import { Logo } from "./Logo";
 
-/** "light" text for dark and blue pages, "dark" text for white pages. */
-export function Header({ text = "light" }: { text?: "light" | "dark" }) {
+/** The page colour behind it: "light" text on graphite, "dark" on white, "blue" for black text on blue. */
+export function Header({ text = "light" }: { text?: "light" | "dark" | "blue" }) {
   const path = usePathname();
   const menuId = useId();
   const menu = useRef<HTMLDivElement>(null);
   const close = () => menu.current?.hidePopover();
   const light = text === "light";
-  const button = light ? "bg-white text-ink hover:bg-[#dfe5ff]" : "bg-blue text-white hover:bg-[#1731d6]";
+  const button = text !== "dark" ? "bg-white text-ink hover:bg-[#dceffe]" : "bg-blue text-ink hover:bg-[#53aef8]";
 
   return (
-    <header className={`absolute inset-x-0 top-0 z-40 ${light ? "text-paper" : "text-ink"}`}>
+    <header className={`absolute inset-x-0 top-0 z-40 ${light ? "text-paper" : "text-ink [--focus:var(--color-ink)]"}`}>
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
         <Link href="/" aria-label="Vyce Lab home">
           <Logo className="h-9 w-auto sm:h-11" />
@@ -43,7 +43,7 @@ export function Header({ text = "light" }: { text?: "light" | "dark" }) {
         </nav>
       </div>
 
-      <div ref={menu} id={menuId} popover="auto" className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-graphite p-5 text-paper">
+      <div ref={menu} id={menuId} popover="auto" className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-graphite p-5 text-paper [--focus:var(--color-sky)]">
         <div className="flex items-center justify-between py-1">
           <Logo className="h-9 w-auto" />
           <button type="button" onClick={close} aria-label="Close menu" className="grid size-11 place-items-center rounded-full border border-white/35">

@@ -28,9 +28,7 @@ export default function Contact() {
               <dl className="mt-10 grid gap-5 text-lg">
                 <div>
                   <dt className="text-mist">Email</dt>
-                  {contact.emails.map((e) => (
-                    <dd key={e} className="font-semibold"><a href={`mailto:${e}`} className="inline-block py-0.5 hover:text-sky">{e}</a></dd>
-                  ))}
+                  <dd className="font-semibold"><a href={`mailto:${contact.email}`} className="inline-block py-0.5 hover:text-sky">{contact.email}</a></dd>
                 </div>
                 {contact.whatsapp && (
                   <div>

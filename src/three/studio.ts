@@ -15,9 +15,9 @@ export function studio(renderer: THREE.WebGLRenderer) {
   };
   panel(16, 10, 7, [-14, 20, 16]);
   panel(2.4, 34, 9, [26, 4, 12]);
-  panel(2.4, 30, 7, [-28, 2, 6], "#dfe5ff");
-  panel(30, 5, 3, [0, 14, -26], "#c3ceff");
-  panel(26, 6, 2.4, [4, -20, 14], "#5b74ff");
+  panel(2.4, 30, 7, [-28, 2, 6], "#dceffe");
+  panel(30, 5, 3, [0, 14, -26], "#c0e0ff");
+  panel(26, 6, 2.4, [4, -20, 14], "#4fabf7");
   panel(50, 40, 0.3, [0, 0, 34]);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const target = pmrem.fromScene(scene, 0.01);

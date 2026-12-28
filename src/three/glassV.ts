@@ -78,7 +78,7 @@ export function createGlassV(envMap: THREE.Texture) {
     steel: std("#c4cad1", 0.22, 1),
     gold: std("#d9b36a", 0.3, 1),
     white: std("#eef1f5", 0.4, 0),
-    blue: std("#1f3dff", 0.35, 0.1),
+    blue: std("#2798f5", 0.35, 0.1),
     black: std("#15181d", 0.5, 0),
     glow: new THREE.MeshBasicMaterial({ color: "#7f95ff", toneMapped: false }),
   };
@@ -208,7 +208,7 @@ export function createGlassV(envMap: THREE.Texture) {
       rotor.rotation.z = -spin;
       leds.forEach((l, i) => {
         const on = Math.sin(time * 2.4 - i * 0.9) > -0.2;
-        (l.material as THREE.MeshBasicMaterial).color.set(on ? "#8fa0ff" : "#26337a");
+        (l.material as THREE.MeshBasicMaterial).color.set(on ? "#8cc8fb" : "#26337a");
       });
     },
     dispose() {
